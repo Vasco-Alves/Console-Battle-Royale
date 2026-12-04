@@ -29,6 +29,13 @@ if(POLICY CMP0135)
     cmake_policy(SET CMP0135 NEW)
 endif()
 
+# CMake 3.30+: download dependencies directly instead of through a separate sub-build.
+# Faster on Windows, and a sub-build would keep its own generator in its own cache, so
+# deleting the main cache to switch generators (e.g. Visual Studio <-> Ninja) would not be enough.
+if(POLICY CMP0168)
+    cmake_policy(SET CMP0168 NEW)
+endif()
+
 # FTXUI: terminal UI library (https://github.com/ArthurSonzogni/FTXUI), downloaded on first configure.
 set(FTXUI_ENABLE_INSTALL OFF CACHE BOOL "" FORCE)
 FetchContent_Declare(ftxui

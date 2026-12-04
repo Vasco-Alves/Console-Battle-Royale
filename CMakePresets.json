@@ -14,19 +14,76 @@
     {
       "name": "debug",
       "displayName": "Debug",
-      "description": "Debug build with the platform's default generator",
+      "description": "Debug build with the platform's default generator (command line, CI)",
       "inherits": "base",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Debug"
+      },
+      "vendor": {
+        "microsoft.com/VisualStudioSettings/CMake/1.0": {
+          "hostOS": [ "Linux", "macOS" ]
+        }
       }
     },
     {
       "name": "release",
       "displayName": "Release",
-      "description": "Optimized build with the platform's default generator",
+      "description": "Optimized build with the platform's default generator (command line, CI)",
       "inherits": "base",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Release"
+      },
+      "vendor": {
+        "microsoft.com/VisualStudioSettings/CMake/1.0": {
+          "hostOS": [ "Linux", "macOS" ]
+        }
+      }
+    },
+    {
+      "name": "vs-base",
+      "hidden": true,
+      "inherits": "base",
+      "description": "Ninja + MSVC. Visual Studio supplies the compiler environment; from a terminal, use a Developer PowerShell.",
+      "generator": "Ninja",
+      "architecture": {
+        "value": "x64",
+        "strategy": "external"
+      },
+      "cacheVariables": {
+        "CMAKE_CXX_COMPILER": "cl"
+      },
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      }
+    },
+    {
+      "name": "vs-debug",
+      "displayName": "Visual Studio Debug",
+      "description": "Debug build for Visual Studio (Ninja + MSVC, x64)",
+      "inherits": "vs-base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      },
+      "vendor": {
+        "microsoft.com/VisualStudioSettings/CMake/1.0": {
+          "hostOS": [ "Windows" ]
+        }
+      }
+    },
+    {
+      "name": "vs-release",
+      "displayName": "Visual Studio Release",
+      "description": "Optimized build for Visual Studio (Ninja + MSVC, x64)",
+      "inherits": "vs-base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      },
+      "vendor": {
+        "microsoft.com/VisualStudioSettings/CMake/1.0": {
+          "hostOS": [ "Windows" ]
+        }
       }
     }
   ],
@@ -40,6 +97,25 @@
       "name": "release",
       "configurePreset": "release",
       "configuration": "Release"
+    },
+    {
+      "name": "vs-base",
+      "hidden": true,
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      }
+    },
+    {
+      "name": "vs-debug",
+      "inherits": "vs-base",
+      "configurePreset": "vs-debug"
+    },
+    {
+      "name": "vs-release",
+      "inherits": "vs-base",
+      "configurePreset": "vs-release"
     }
   ],
   "testPresets": [
@@ -64,6 +140,26 @@
       "inherits": "base",
       "configurePreset": "release",
       "configuration": "Release"
+    },
+    {
+      "name": "vs-base",
+      "hidden": true,
+      "inherits": "base",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      }
+    },
+    {
+      "name": "vs-debug",
+      "inherits": "vs-base",
+      "configurePreset": "vs-debug"
+    },
+    {
+      "name": "vs-release",
+      "inherits": "vs-base",
+      "configurePreset": "vs-release"
     }
   ]
 }

@@ -221,8 +221,10 @@ cmake --build build --config Release
 
 Visual Studio, CLion y VS Code (con la extensión *CMake Tools*) detectan `CMakePresets.json` automáticamente:
 
-* **Visual Studio:** *Archivo → Abrir → Carpeta* y seleccionar la raíz del proyecto.
-* **CLion / VS Code:** abrir la carpeta del proyecto y elegir el preset `debug` o `release`.
+* **Visual Studio:** *Archivo → Abrir → Carpeta* y seleccionar la raíz del proyecto. Visual Studio solo muestra los presets *Visual Studio Debug* y *Visual Studio Release* (`vs-debug`, `vs-release`). Usan Ninja con MSVC y compilan en `build/vs-debug` y `build/vs-release`, separados de las carpetas de la línea de comandos. Desde una terminal, estos presets funcionan en una *Developer PowerShell for VS*.
+* **CLion / VS Code:** abrir la carpeta del proyecto y elegir un preset. En Windows, VS Code muestra los presets `vs-*`; en Linux y macOS, `debug` y `release`.
+
+Cada carpeta de `build/` queda ligada al generador con el que se configuró por primera vez (Visual Studio, Ninja...). Si CMake muestra *"Does not match the generator used previously"*, borrar esa carpeta o usar *Project → Delete Cache and Reconfigure* en Visual Studio.
 
 ### Pruebas
 

@@ -58,7 +58,9 @@ public:
 	int GetRound() const { return m_round; }
 	const Map& GetMap() const { return m_map; }
 	const SafeZone& GetSafeZone() const { return m_zone.GetZone(); }
+	SafeZone GetNextSafeZone() const { return m_zone.PreviewShrink(); }	// Tras la próxima reducción
 	int GetStormStartRound() const { return m_zone.GetStartRound(); }
+	int GetRoundsUntilShrink() const;	// -1 si la zona ya no puede reducirse
 	const std::vector<std::unique_ptr<Character>>& GetPlayers() const { return m_players; }
 	const Character& GetCurrentPlayer() const { return *m_players[m_currentPlayer]; }
 

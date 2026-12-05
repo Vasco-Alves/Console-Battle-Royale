@@ -70,6 +70,33 @@ TEST_SUITE("SafeZoneManager") {
 		CHECK_FALSE(zone.Update(1005));
 	}
 
+	TEST_CASE("the next shrink round counts from the storm start, every 5 rounds") {
+		SafeZoneManager zone(25, 20);
+		CHECK(zone.GetNextShrinkRound(1) == 20);
+		CHECK(zone.GetNextShrinkRound(19) == 20);
+		CHECK(zone.GetNextShrinkRound(20) == 25);
+		CHECK(zone.GetNextShrinkRound(23) == 25);
+		CHECK(zone.GetNextShrinkRound(25) == 30);
+	}
+
+	TEST_CASE("previewing a shrink does not change the zone") {
+		SafeZoneManager zone(25, 20);
+		CHECK(SameZone(zone.PreviewShrink(), 1, 1, 23, 18));
+		CHECK(SameZone(zone.GetZone(), 0, 0, 24, 19));
+
+		zone.Update(20);
+		CHECK(zone.GetZone() == SafeZone{ 1, 1, 23, 18 });
+		CHECK(SameZone(zone.PreviewShrink(), 2, 2, 22, 17));
+	}
+
+	TEST_CASE("a zone that cannot shrink any further has no next shrink") {
+		SafeZoneManager zone(3, 3);
+		zone.Update(20);	// 3x3 -> la casilla central
+		CHECK(SameZone(zone.GetZone(), 1, 1, 1, 1));
+		CHECK(zone.PreviewShrink() == zone.GetZone());
+		CHECK(zone.GetNextShrinkRound(20) == -1);
+	}
+
 	TEST_CASE("storm damage only applies outside the zone and ignores armor") {
 		SafeZoneManager zone(25, 20);
 		zone.Update(GameConfig::Storm::START_ROUND);	// (0,0) queda fuera

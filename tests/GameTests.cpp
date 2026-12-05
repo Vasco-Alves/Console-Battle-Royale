@@ -344,6 +344,16 @@ TEST_SUITE("Game: start of turn") {
 		}
 	}
 
+	TEST_CASE("the game reports when and how the zone shrinks next") {
+		auto game = MakeArena({ { WARRIOR, { 10, 10 } }, { WARRIOR, { 12, 10 } } });
+		CHECK(game->GetRoundsUntilShrink() == GameConfig::Storm::START_ROUND - 1);
+		CHECK(game->GetNextSafeZone() == SafeZone{ 1, 1, ARENA_WIDTH - 2, ARENA_HEIGHT - 2 });
+
+		SkipToRound(*game, GameConfig::Storm::START_ROUND);
+		CHECK(game->GetRoundsUntilShrink() == GameConfig::Storm::ROUNDS_PER_SHRINK);
+		CHECK(game->GetNextSafeZone().minX == game->GetSafeZone().minX + 1);
+	}
+
 	TEST_CASE("air drops start falling when the storm arrives") {
 		auto game = MakeArena({ { WARRIOR, { 10, 10 } }, { WARRIOR, { 12, 10 } } });
 

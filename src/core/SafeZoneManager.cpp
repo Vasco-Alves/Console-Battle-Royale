@@ -1,5 +1,7 @@
 #include "core/SafeZoneManager.hpp"
 
+#include <algorithm>
+
 #include "core/GameConfig.hpp"
 #include "entities/Character.hpp"
 
@@ -17,7 +19,21 @@ bool SafeZoneManager::Update(int currentRound) {
 	if (currentRound % m_roundsPerShrink != 0)
 		return false;
 
-	return Shrink();
+	SafeZone shrunk = Shrunk(m_zone);
+	if (shrunk == m_zone)
+		return false;
+
+	m_zone = shrunk;
+	return true;
+}
+
+int SafeZoneManager::GetNextShrinkRound(int currentRound) const {
+	if (Shrunk(m_zone) == m_zone)
+		return -1;
+
+	// Primer múltiplo de m_roundsPerShrink que sea posterior a currentRound y no anterior al inicio
+	int round = std::max(currentRound + 1, m_startRound);
+	return ((round + m_roundsPerShrink - 1) / m_roundsPerShrink) * m_roundsPerShrink;
 }
 
 int SafeZoneManager::ApplyDamage(Character& ch) const {
@@ -29,14 +45,10 @@ int SafeZoneManager::ApplyDamage(Character& ch) const {
 	return m_damage;
 }
 
-bool SafeZoneManager::Shrink() {
-	SafeZone before = m_zone;
-
-	if (m_zone.minX < m_zone.maxX) m_zone.minX++;
-	if (m_zone.minY < m_zone.maxY) m_zone.minY++;
-	if (m_zone.maxX > m_zone.minX) m_zone.maxX--;
-	if (m_zone.maxY > m_zone.minY) m_zone.maxY--;
-
-	return before.minX != m_zone.minX || before.minY != m_zone.minY
-		|| before.maxX != m_zone.maxX || before.maxY != m_zone.maxY;
+SafeZone SafeZoneManager::Shrunk(SafeZone zone) {
+	if (zone.minX < zone.maxX) zone.minX++;
+	if (zone.minY < zone.maxY) zone.minY++;
+	if (zone.maxX > zone.minX) zone.maxX--;
+	if (zone.maxY > zone.minY) zone.maxY--;
+	return zone;
 }

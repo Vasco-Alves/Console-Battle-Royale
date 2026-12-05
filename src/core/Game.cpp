@@ -170,6 +170,11 @@ std::vector<const Character*> Game::GetTargetOptions() const {
 	return { m_targetOptions.begin(), m_targetOptions.end() };
 }
 
+int Game::GetRoundsUntilShrink() const {
+	int next = m_zone.GetNextShrinkRound(m_round);
+	return next < 0 ? -1 : next - m_round;
+}
+
 const Character* Game::GetWinner() const {
 	if (m_phase != GamePhase::GAME_OVER)
 		return nullptr;

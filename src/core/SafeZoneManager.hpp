@@ -27,11 +27,20 @@ public:
 		return m_startRound;
 	}
 
+	// Ronda (posterior a currentRound) en la que la zona se reducirá, o -1 si ya no puede reducirse
+	int GetNextShrinkRound(int currentRound) const;
+
+	// Zona tras la próxima reducción; igual a la actual si ya no puede reducirse
+	SafeZone PreviewShrink() const {
+		return Shrunk(m_zone);
+	}
+
 private:
 	SafeZone m_zone;
 	int m_damage;
 	int m_startRound;
 	int m_roundsPerShrink;
 
-	bool Shrink();
+	// Una casilla menos por cada lado, sin llegar a invertir la zona
+	static SafeZone Shrunk(SafeZone zone);
 };

@@ -29,6 +29,14 @@ struct SafeZone {
 	bool Contains(const Position& p) const {
 		return p.x >= minX && p.x <= maxX && p.y >= minY && p.y <= maxY;
 	}
+
+	bool operator==(const SafeZone& other) const {
+		return minX == other.minX && minY == other.minY && maxX == other.maxX && maxY == other.maxY;
+	}
+
+	bool operator!=(const SafeZone& other) const {
+		return !(*this == other);
+	}
 };
 
 enum class PlayerClass {

@@ -139,21 +139,22 @@ Para el sistema de rangos en una cuadrícula, se utiliza la **Distancia de Cheby
 
 Al arrancar, una pantalla de configuración permite elegir el número de jugadores y la clase de cada uno. Durante la partida, el mapa ocupa la izquierda y a la derecha se muestran:
 
-* **Players:** todos los jugadores con su barra de vida.
-* **Panel del turno:** estadísticas, equipo, efectos de estado, inventario, habilidades (con su cooldown) y enemigos en rango.
-* **Log:** los últimos eventos de la partida, coloreados por tipo.
+* **Players:** todos los jugadores con su barra de vida; `►` marca al jugador en turno.
+* **Panel del turno:** vida, ataque, defensa y alcance (ataque y defensa en verde si hay un bonus activo), equipo, efectos de estado con los turnos que les quedan, inventario, habilidades (listas o con los turnos de cooldown) y enemigos en rango.
+* **Log:** los últimos eventos de la partida, coloreados por tipo y separados por ronda; los de rondas anteriores aparecen atenuados.
 
-En la última línea aparecen las teclas disponibles y, en amarillo, el motivo si una acción no es válida.
+La cabecera indica la ronda, de quién es el turno y cuándo llega la tormenta o se reduce la zona. En la última línea aparecen las teclas disponibles y, en amarillo, el motivo si una acción no es válida. `H` abre una ayuda con los controles, la leyenda del mapa y las reglas.
 
-| Símbolo   | Significado                    | Color          |
-|-----------|--------------------------------|----------------|
-| #         | Muro / Obstáculo               | Blanco         |
-| L         | Loot (Caja)                    | Amarillo       |
-|           | Suelo Seguro                   | (Vacío)        |
-| ~         | Tormenta (fuera de la zona)    | Rojo           |
-| A, B, ... | Jugador                        | Color de Clase |
+| Símbolo     | Significado                                   | Color                  |
+|-------------|-----------------------------------------------|------------------------|
+| `██`        | Muro / Obstáculo                              | Gris                   |
+| `♦`         | Loot: se recoge al pisarlo                    | Amarillo               |
+| (fondo)     | Casillas al alcance del jugador en turno      | Azul oscuro            |
+| (fondo)     | Casillas que cubrirá la próxima reducción     | Ámbar (2 rondas antes) |
+| (fondo)     | Tormenta (fuera de la zona segura)            | Rojo oscuro            |
+| `A`, `B`... | Jugador                                       | Color de su clase      |
 
-(El Guerrero es Rojo, el Asesino Cian y el Arquero Verde). El jugador en turno aparece con colores invertidos y los objetivos que se pueden atacar, con fondo amarillo.
+El Guerrero es rojo, el Asesino cian y el Arquero verde. El jugador en turno aparece sobre fondo de su color, y al elegir objetivo cada enemigo atacable aparece sobre fondo amarillo con su número (`B1`, `C2`...).
 
 ### Controles
 
@@ -171,18 +172,19 @@ Cada tecla actúa al pulsarla; no hace falta Enter.
 * **Habilidades:** `Z`, `X`.
 * **Atacar:** `F`. Si hay un solo enemigo en rango, el ataque es inmediato; si hay varios, se elige con `1 - 9` (`Esc` cancela).
 * **Pasar Turno:** `Q`.
+* **Ayuda:** `H` o `?` (cualquier tecla la cierra).
 * **Fin de la partida:** `R` para jugar otra vez, `Q` o `Esc` para salir.
 * **Salir:** `Ctrl+C` en cualquier momento.
 
 ### Tamaño de la Terminal
 
-El mapa necesita una terminal lo bastante grande. Si es más pequeña, el juego muestra un aviso hasta que se amplíe la ventana o se reduzca la fuente.
+El mapa necesita una terminal lo bastante grande. Cada casilla ocupa dos columnas para que se vea cuadrada; si la terminal no es lo bastante ancha, el juego pasa solo a un mapa compacto de una columna por casilla. Si tampoco cabe, muestra un aviso hasta que se amplíe la ventana o se reduzca la fuente.
 
-| Jugadores | Mapa  | Terminal mínima (columnas × filas) |
-|-----------|-------|------------------------------------|
-| 2         | 25×20 | 96 × 24                            |
-| 3         | 35×25 | 116 × 29                           |
-| 4         | 45×35 | 136 × 39                           |
+| Jugadores | Mapa  | Terminal mínima (columnas × filas) | Con mapa compacto |
+|-----------|-------|------------------------------------|-------------------|
+| 2         | 25×20 | 96 × 24                            | 71 × 24           |
+| 3         | 35×25 | 116 × 29                           | 81 × 29           |
+| 4         | 45×35 | 136 × 39                           | 91 × 39           |
 
 En Windows se recomienda usar **Windows Terminal**.
 
